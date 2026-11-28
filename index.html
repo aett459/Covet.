@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Covet.">
 <title>Covet.</title>
@@ -11,13 +12,14 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--t:#1c1c1a;--t2:#6b6a66;--t3:#9a9993;--line:#e8e6e1;--bg:#f4f3ef;--acc:#185FA5;--r:14px}
+:root{color-scheme:light dark;--t:#1c1c1a;--t2:#6b6a66;--t3:#9a9993;--line:#e8e6e1;--bg:#f4f3ef;--acc:#185FA5;--r:14px;--page:#fff;--surface:#fff;--im:#fff;--srch:#ececec;--on-t:#fff;--danger:#A32D2D;--mvbg:rgba(255,255,255,.55);--ov:rgba(0,0,0,.4);--bkbg:#FFF4D6;--bkt:#5C4B00}
+@media(prefers-color-scheme:dark){:root{--t:#ecebe6;--t2:#a8a79f;--t3:#8a8982;--line:#33332f;--bg:#1d1d1b;--acc:#7DB6EE;--page:#121211;--surface:#1e1e1c;--im:#2a2a27;--srch:#242422;--on-t:#121211;--danger:#F28B82;--mvbg:rgba(0,0,0,.35);--ov:rgba(0,0,0,.6);--bkbg:#3a3318;--bkt:#f1dc8c}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:#fff;color:var(--t);font-family:Pretendard,-apple-system,sans-serif;font-size:15px}
+html,body{margin:0;background:var(--page);color:var(--t);font-family:Pretendard,-apple-system,sans-serif;font-size:15px}
 #app{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;padding:calc(env(safe-area-inset-top,0px) + 48px) 16px calc(env(safe-area-inset-bottom,0px) + 96px);position:relative}
 button,input,textarea{font:inherit;color:inherit}
 button{background:none;border:0;padding:0;cursor:pointer}
-input,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;outline:none}
+input,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface);outline:none}
 input:focus,textarea:focus{border-color:var(--acc)}
 .hd{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 16px;position:relative;min-height:32px}
 .logo{margin-left:26px;font-family:'DM Serif Display',serif;font-size:34px;font-weight:400;letter-spacing:0}
@@ -26,7 +28,7 @@ input:focus,textarea:focus{border-color:var(--acc)}
 .hd>span.ic{margin-right:12px}
 .ttl{font-size:17px;font-weight:600}
 .lnk{font-size:15px;color:var(--acc);font-weight:500}
-.srch{display:flex;align-items:center;background:#ececec;border-radius:12px;padding:0 14px;height:52px;margin-bottom:18px}
+.srch{display:flex;align-items:center;background:var(--srch);border-radius:12px;padding:0 14px;height:52px;margin-bottom:18px}
 .srch input{border:0;background:none;padding:0;height:100%}
 .srch i{font-size:19px;color:var(--t2)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 14px}
@@ -35,8 +37,8 @@ input:focus,textarea:focus{border-color:var(--acc)}
 .card .n{min-width:0;font-size:13.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card .n span{font-weight:400}
 .mv{display:none}
-.mv button{width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.55);font-size:16px;display:flex;align-items:center;justify-content:center}
-.pop{position:absolute;right:12px;top:38px;width:190px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px;z-index:20}
+.mv button{width:28px;height:28px;border-radius:8px;background:var(--mvbg);font-size:16px;display:flex;align-items:center;justify-content:center}
+.pop{position:absolute;right:12px;top:38px;width:190px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;z-index:20}
 .pop button{display:flex;align-items:center;gap:10px;width:100%;padding:12px 10px;font-size:14.5px;text-align:left}
 .pop button+button{border-top:1px solid var(--line)}
 .pop i{font-size:18px}
@@ -45,16 +47,16 @@ input:focus,textarea:focus{border-color:var(--acc)}
 .row .sw{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);flex:none}
 .row b{font-weight:500;flex:1}
 .it{display:flex;gap:12px;padding:12px;background:var(--bg);border-radius:var(--r);margin-bottom:8px}
-.it .im{width:72px;height:72px;border-radius:10px;background:#fff;object-fit:cover;flex:none;display:flex;align-items:center;justify-content:center;color:var(--t3);font-size:24px}
+.it .im{width:72px;height:72px;border-radius:10px;background:var(--im);object-fit:cover;flex:none;display:flex;align-items:center;justify-content:center;color:var(--t3);font-size:24px}
 .it .b{flex:1;min-width:0}
 .it .tt{font-weight:500;font-size:14.5px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .it .pr{font-size:14px;color:var(--t2);margin-top:2px}
 .it .mm{font-size:13px;color:var(--t3);margin-top:4px;white-space:pre-wrap}
 .it .ac{display:flex;gap:14px;margin-top:8px;font-size:13px;color:var(--acc)}
-.it .ac .del{color:#A32D2D}
+.it .ac .del{color:var(--danger)}
 .empty{text-align:center;color:var(--t3);padding:48px 0;font-size:14px}
-.ov{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:30;display:flex;align-items:flex-end;justify-content:center}
-.sh{background:#fff;width:100%;max-width:480px;max-height:92vh;max-height:92dvh;overflow:auto;border-radius:22px 22px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom,0px) + 20px)}
+.ov{position:fixed;inset:0;background:var(--ov);z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.sh{background:var(--surface);width:100%;max-width:480px;max-height:92vh;max-height:92dvh;overflow:auto;border-radius:22px 22px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom,0px) + 20px)}
 .lb{font-size:13px;color:var(--t2);margin:16px 2px 8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{font-size:13.5px;padding:7px 13px;border-radius:18px;border:1px solid var(--line);color:var(--t2)}
@@ -64,16 +66,18 @@ input:focus,textarea:focus{border-color:var(--acc)}
 .ico{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 .ico button{aspect-ratio:1;border-radius:12px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--t2)}
 .ico button.on{border:2px solid var(--t);color:var(--t)}
-.btn{width:100%;height:48px;border-radius:12px;background:var(--t);color:#fff;font-weight:500;margin-top:20px}
+.btn{width:100%;height:48px;border-radius:12px;background:var(--t);color:var(--on-t);font-weight:500;margin-top:20px}
 .btn2{height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);font-size:14px;flex:none}
-.btn.g{background:none;color:#A32D2D;border:1px solid var(--line);margin-top:10px}
+.btn.g{background:none;color:var(--danger);border:1px solid var(--line);margin-top:10px}
 .pv{display:flex;gap:12px;margin-top:12px;background:var(--bg);border-radius:12px;padding:10px}
-.pv .im{width:72px;height:72px;border-radius:8px;object-fit:cover;background:#fff;flex:none;display:flex;align-items:center;justify-content:center;color:var(--t3);font-size:24px}
+.pv .im{width:72px;height:72px;border-radius:8px;object-fit:cover;background:var(--im);flex:none;display:flex;align-items:center;justify-content:center;color:var(--t3);font-size:24px}
 .pv .f{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
 .pv input{padding:7px 10px;font-size:14px}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:100px;background:var(--t);color:#fff;font-size:14px;padding:11px 18px;border-radius:12px;z-index:50;max-width:88%;text-align:center}
-.bk{display:flex;align-items:center;gap:10px;background:#FFF4D6;color:#5C4B00;border-radius:12px;padding:11px 14px;margin:0 0 14px;font-size:13.5px}.bk span{flex:1}.bk button{color:var(--acc);font-weight:600;font-size:13.5px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:100px;background:var(--t);color:var(--on-t);font-size:14px;padding:11px 18px;border-radius:12px;z-index:50;max-width:88%;text-align:center}
+.bk{display:flex;align-items:center;gap:10px;background:var(--bkbg);color:var(--bkt);border-radius:12px;padding:11px 14px;margin:0 0 14px;font-size:13.5px}.bk span{flex:1}.bk button{color:var(--acc);font-weight:600;font-size:13.5px}
 .sortable-ghost{opacity:.35}.hint{font-size:13px;color:var(--t3);margin:-6px 2px 12px}
+.pc{background:var(--b);color:var(--f)}.pc .ct{color:var(--a)}.chip.pc{border-color:var(--a)}
+@media(prefers-color-scheme:dark){.pc{background:var(--db);color:var(--df)}.pc .ct{color:var(--df);opacity:.72}.chip.pc{border-color:var(--df)}}
 </style>
 </head>
 <body>
@@ -82,6 +86,7 @@ input:focus,textarea:focus{border-color:var(--acc)}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
 <script>
 const PAL=[['#FBEAF0','#72243E','#993556'],['#F4C0D1','#4B1528','#72243E'],['#FAECE7','#712B13','#993C1D'],['#FFE8D6','#7A3A12','#A04E1B'],['#F3DAD0','#6B2E1A','#8F4630'],['#FAEEDA','#633806','#854F0B'],['#FBF6D0','#5C4B00','#7D6700'],['#EAF3DE','#27500A','#3B6D11'],['#E4EDE3','#2E4A2D','#466B44'],['#E1F5EE','#085041','#0F6E56'],['#D3F0F0','#0B4F55','#11707A'],['#E6F1FB','#0C447C','#185FA5'],['#EEEDFE','#3C3489','#534AB7'],['#F5E3F7','#5B1F66','#7F3090'],['#F1EFE8','#2C2C2A','#5F5E5A'],['#E8E4E0','#3A332D','#5E544B'],['#EDEDED','#2E2E2E','#5A5A5A'],['#E6EAEE','#2B3A47','#46586A']];
+const pv=p=>`--b:${p[0]};--f:${p[1]};--a:${p[2]};--db:${p[1]};--df:${p[0]}`;
 const DEF=[['패션/쇼핑','ti-shirt',0],['레시피/맛집','ti-tools-kitchen-2',12],['뷰티/운동','ti-barbell',9],['인테리어/자취','ti-home',5],['사진/영상','ti-camera',12],['여행/위시리스트','ti-plane',2],['꿀잼/유머','ti-mood-smile',11],['쇼핑리스트','ti-shopping-cart',7]];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -138,7 +143,7 @@ function bkImport(){
  inp.click();
 }
 function fmtPrice(p,cur){p=String(p||'').trim();if(!p)return'';if(/^[\d.,]+$/.test(p)){const n=Number(p.replace(/,/g,''));if(!isNaN(n)){const s=n.toLocaleString('ko-KR');return(!cur||cur==='KRW')?s+'원':cur+' '+s}}return p}
-function cardHTML(c,extra){const p=PAL[c.c]||PAL[0];return`<div class="card" style="background:${p[0]};color:${p[1]}"${extra||''}><i class="ti ${c.icon}"></i><div class="n">${esc(c.name)} <span style="color:${p[2]}">(${cnt(c.id)})</span></div>`}
+function cardHTML(c,extra){const p=PAL[c.c]||PAL[0];return`<div class="card pc" style="${pv(p)}"${extra||''}><i class="ti ${c.icon}"></i><div class="n">${esc(c.name)} <span class="ct">(${cnt(c.id)})</span></div>`}
 function itemHTML(i){return`<div class="it" data-id="${i.id}">${i.img?`<img class="im" src="${esc(i.img)}" referrerpolicy="no-referrer" alt="" onerror="this.outerHTML='<div class=\\'im\\'><i class=\\'ti ti-photo\\'></i></div>'">`:`<div class="im"><i class="ti ti-photo"></i></div>`}<div class="b"><div class="tt">${esc(i.title||i.url||'제목 없음')}</div>${i.price?`<div class="pr">${esc(i.price)}</div>`:''}${i.memo?`<div class="mm">${esc(i.memo)}</div>`:''}<div class="ac">${i.url?`<a href="${esc(i.url)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">사이트 열기</a>`:''}<button data-a="edit-item" data-id="${i.id}" style="color:inherit">수정</button><button class="del" data-a="del-item" data-id="${i.id}">삭제</button></div></div></div>`}
 function render(){
  const a=$('#app');let h='';
@@ -150,7 +155,7 @@ function render(){
  }else if(V.n==='reorder'){
   h=`<div class="hd"><span style="width:40px"></span><span class="ttl">배치 편집</span><button class="lnk" data-a="home">완료</button></div><div class="hint">카드를 길게 눌러서 끌어 옮기세요</div><div class="grid" id="sort">${S.cats.map((c,i)=>cardHTML(c,` data-id="${c.id}"`)+`<div class="mv"><button data-a="mv" data-i="${i}" data-d="-1" aria-label="앞으로"><i class="ti ti-chevron-left"></i></button><button data-a="mv" data-i="${i}" data-d="1" aria-label="뒤로"><i class="ti ti-chevron-right"></i></button></div></div>`).join('')}</div>`;
  }else if(V.n==='editlist'){
-  h=`<div class="hd"><button data-a="home" class="ic" aria-label="뒤로"><i class="ti ti-chevron-left"></i></button><span class="ttl">항목 수정</span><span style="width:22px"></span></div>${S.cats.map(c=>`<button class="row" data-a="edit-cat" data-id="${c.id}"><span class="sw" style="background:${PAL[c.c][0]}"></span><b>${esc(c.name)}</b><i class="ti ti-chevron-right" style="color:var(--t3)"></i></button>`).join('')}<button class="row" data-a="new-cat" style="color:var(--acc)"><i class="ti ti-plus"></i><b>새 항목 만들기</b></button>`;
+  h=`<div class="hd"><button data-a="home" class="ic" aria-label="뒤로"><i class="ti ti-chevron-left"></i></button><span class="ttl">항목 수정</span><span style="width:22px"></span></div>${S.cats.map(c=>`<button class="row" data-a="edit-cat" data-id="${c.id}"><span class="sw pc" style="${pv(PAL[c.c])}"></span><b>${esc(c.name)}</b><i class="ti ti-chevron-right" style="color:var(--t3)"></i></button>`).join('')}<button class="row" data-a="new-cat" style="color:var(--acc)"><i class="ti ti-plus"></i><b>새 항목 만들기</b></button>`;
  }
  a.innerHTML=h;
  if(V.n==='reorder')initSort();
@@ -167,7 +172,7 @@ function sheet(h){if(!$('#layer').innerHTML)history.pushState({n:V.n,cat:V.cat,s
 function closeSheet(){$('#layer').innerHTML='';if(history.state&&history.state.sheet)history.back()}
 const ICONS=['ti-shirt','ti-hanger','ti-shopping-bag','ti-shopping-cart','ti-gift','ti-diamond','ti-tools-kitchen-2','ti-coffee','ti-mug','ti-cake','ti-candy','ti-pill','ti-heartbeat','ti-run','ti-flame','ti-home','ti-map-pin','ti-car','ti-paw','ti-bulb','ti-ticket','ti-movie','ti-pencil','ti-book','ti-bookmark','ti-heart','ti-star','ti-mood-smile','ti-heart-handshake','ti-sparkles','ti-balloon','ti-confetti','ti-christmas-tree','ti-rainbow','ti-planet','ti-ghost'];
 function icoHTML(sel){return`<div class="ico">${ICONS.map(n=>`<button data-a="ico" data-i="${n}" class="${n===sel?'on':''}" aria-label="${n}"><i class="ti ${n}"></i></button>`).join('')}</div>`}
-function palHTML(sel){return`<div class="pal">${PAL.map((p,i)=>`<button data-a="pick" data-i="${i}" class="${i===sel?'on':''}" style="background:${p[0]};color:${p[1]}" aria-label="색 ${i+1}">${i===sel?'<i class="ti ti-check"></i>':''}</button>`).join('')}</div>`}
+function palHTML(sel){return`<div class="pal">${PAL.map((p,i)=>`<button data-a="pick" data-i="${i}" class="pc ${i===sel?'on':''}" style="${pv(p)}" aria-label="색 ${i+1}">${i===sel?'<i class="ti ti-check"></i>':''}</button>`).join('')}</div>`}
 function go(n,cat){V.n=n;if(cat!==undefined)V.cat=cat;V.pop=false;history.pushState({n:V.n,cat:V.cat},'');render();scrollTo(0,0)}
 function back(){if(history.state&&history.state.n&&history.state.n!=='home')history.back();else{V.n='home';V.pop=false;render()}}
 history.replaceState({n:'home'},'');
@@ -183,7 +188,7 @@ function catSheet(){
 let A=null;
 function addSheet(){
  const keep=A;
- sheet(`<div class="hd" style="margin-bottom:8px"><button data-a="close" class="ic"><i class="ti ti-x"></i></button><span class="ttl">${A.id?'수정':'추가'}</span><span style="width:22px"></span></div><div class="lb" style="margin-top:4px">항목</div><div class="chips">${S.cats.map(c=>{const p=PAL[c.c];const on=c.id===A.cat;return`<button class="chip" data-a="selcat" data-id="${c.id}" style="${on?`background:${p[0]};color:${p[1]};border-color:${p[2]}`:''}">${esc(c.name)}</button>`}).join('')}</div><div class="lb">판매 사이트 링크</div><div style="display:flex;gap:8px"><input id="au" type="url" inputmode="url" placeholder="https://" value="${esc(A.url)}"><button class="btn2" data-a="fetch" id="fb">불러오기</button></div><div class="pv"><div id="ai">${imgHTML(A.img)}</div><div class="f"><input id="at" placeholder="상품 이름" value="${esc(A.title)}"><input id="ap" placeholder="정가 (예: 39,000원)" value="${esc(A.price)}"><input id="aim" placeholder="대표 사진 주소" value="${esc(A.img)}"></div></div><div class="lb">메모</div><textarea id="am" rows="3" placeholder="사이즈, 색상, 사고 싶은 이유">${esc(A.memo)}</textarea><button class="btn" data-a="save-item">저장</button>`);
+ sheet(`<div class="hd" style="margin-bottom:8px"><button data-a="close" class="ic"><i class="ti ti-x"></i></button><span class="ttl">${A.id?'수정':'추가'}</span><span style="width:22px"></span></div><div class="lb" style="margin-top:4px">항목</div><div class="chips">${S.cats.map(c=>{const p=PAL[c.c];const on=c.id===A.cat;return`<button class="chip${on?' pc':''}" data-a="selcat" data-id="${c.id}" style="${on?pv(p):''}">${esc(c.name)}</button>`}).join('')}</div><div class="lb">판매 사이트 링크</div><div style="display:flex;gap:8px"><input id="au" type="url" inputmode="url" placeholder="https://" value="${esc(A.url)}"><button class="btn2" data-a="fetch" id="fb">불러오기</button></div><div class="pv"><div id="ai">${imgHTML(A.img)}</div><div class="f"><input id="at" placeholder="상품 이름" value="${esc(A.title)}"><input id="ap" placeholder="정가 (예: 39,000원)" value="${esc(A.price)}"><input id="aim" placeholder="대표 사진 주소" value="${esc(A.img)}"></div></div><div class="lb">메모</div><textarea id="am" rows="3" placeholder="사이즈, 색상, 사고 싶은 이유">${esc(A.memo)}</textarea><button class="btn" data-a="save-item">저장</button>`);
 }
 function imgHTML(u){return u?`<img class="im" src="${esc(u)}" referrerpolicy="no-referrer" alt="" onerror="this.outerHTML='<div class=\\'im\\'><i class=\\'ti ti-photo\\'></i></div>'">`:'<div class="im"><i class="ti ti-photo"></i></div>'}
 function readAdd(){A.url=$('#au').value.trim();A.title=$('#at').value.trim();A.price=$('#ap').value.trim();A.img=$('#aim').value.trim();A.memo=$('#am').value}
