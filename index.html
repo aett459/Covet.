@@ -61,6 +61,9 @@ input:focus,textarea:focus{border-color:var(--acc)}
 .pal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 .pal button{aspect-ratio:1;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:17px}
 .pal button.on{border:2px solid var(--t)}
+.ico{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.ico button{aspect-ratio:1;border-radius:12px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--t2)}
+.ico button.on{border:2px solid var(--t);color:var(--t)}
 .btn{width:100%;height:48px;border-radius:12px;background:var(--t);color:#fff;font-weight:500;margin-top:20px}
 .btn2{height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);font-size:14px;flex:none}
 .btn.g{background:none;color:#A32D2D;border:1px solid var(--line);margin-top:10px}
@@ -117,6 +120,8 @@ function drawHome(){
 }
 function sheet(h){if(!$('#layer').innerHTML)history.pushState({n:V.n,cat:V.cat,sheet:1},'');$('#layer').innerHTML=`<div class="ov" data-a="ovclose"><div class="sh">${h}</div></div>`}
 function closeSheet(){$('#layer').innerHTML='';if(history.state&&history.state.sheet)history.back()}
+const ICONS=['ti-shirt','ti-hanger','ti-shopping-bag','ti-shopping-cart','ti-gift','ti-heart','ti-star','ti-bookmark','ti-tools-kitchen-2','ti-coffee','ti-cake','ti-barbell','ti-run','ti-flower','ti-home','ti-armchair','ti-bulb','ti-camera','ti-video','ti-music','ti-book','ti-plane','ti-map-pin','ti-luggage','ti-mood-smile','ti-paw','ti-baby-carriage','ti-device-laptop','ti-car','ti-diamond','ti-brush','ti-sparkles'];
+function icoHTML(sel){return`<div class="ico">${ICONS.map(n=>`<button data-a="ico" data-i="${n}" class="${n===sel?'on':''}" aria-label="${n}"><i class="ti ${n}"></i></button>`).join('')}</div>`}
 function palHTML(sel){return`<div class="pal">${PAL.map((p,i)=>`<button data-a="pick" data-i="${i}" class="${i===sel?'on':''}" style="background:${p[0]};color:${p[1]}" aria-label="색 ${i+1}">${i===sel?'<i class="ti ti-check"></i>':''}</button>`).join('')}</div>`}
 function go(n,cat){V.n=n;if(cat!==undefined)V.cat=cat;V.pop=false;history.pushState({n:V.n,cat:V.cat},'');render();scrollTo(0,0)}
 function back(){if(history.state&&history.state.n&&history.state.n!=='home')history.back();else{V.n='home';V.pop=false;render()}}
@@ -127,7 +132,7 @@ function initItemSort(){const el=$('#isort');if(!el||typeof Sortable==='undefine
 let E=null;
 function catSheet(){
  const p=PAL[E.c];
- sheet(`<div class="hd" style="margin-bottom:8px"><button data-a="close" class="ic"><i class="ti ti-x"></i></button><span class="ttl">${E.isNew?'새 항목':'항목 수정'}</span><span style="width:22px"></span></div><div id="pv">${cardHTML({name:E.name||'이름 없음',icon:E.icon,c:E.c,id:E.id})}</div></div><div class="lb">이름</div><input id="cn" value="${esc(E.name)}" maxlength="20" placeholder="예: 독서 기록"><div class="lb">배경색</div>${palHTML(E.c)}<button class="btn" data-a="save-cat">저장</button>${E.isNew?'':'<button class="btn g" data-a="del-cat">항목 삭제</button>'}`);
+ sheet(`<div class="hd" style="margin-bottom:8px"><button data-a="close" class="ic"><i class="ti ti-x"></i></button><span class="ttl">${E.isNew?'새 항목':'항목 수정'}</span><span style="width:22px"></span></div><div id="pv">${cardHTML({name:E.name||'이름 없음',icon:E.icon,c:E.c,id:E.id})}</div></div><div class="lb">이름</div><input id="cn" value="${esc(E.name)}" maxlength="20" placeholder="예: 독서 기록"><div class="lb">배경색</div>${palHTML(E.c)}<div class="lb">아이콘</div>${icoHTML(E.icon)}<button class="btn" data-a="save-cat">저장</button>${E.isNew?'':'<button class="btn g" data-a="del-cat">항목 삭제</button>'}`);
  $('#cn').oninput=e=>{E.name=e.target.value;$('#pv').innerHTML=cardHTML({name:E.name||'이름 없음',icon:E.icon,c:E.c,id:E.id})+'</div>'}
 }
 let A=null;
@@ -144,9 +149,10 @@ async function fetchPreview(){
  try{
   const r=await fetch('/api/preview?url='+encodeURIComponent(A.url));
   if(!r.ok)throw 0;const d=await r.json();
+  const bad=/access denied|forbidden|just a moment|captcha|robot|attention required/i.test(d.title||'');if(bad){d.title=d.image=d.price=''}
   if(d.title)A.title=d.title;if(d.image)A.img=d.image;if(d.price)A.price=fmtPrice(d.price,d.currency);
   const got=[d.title&&'이름',d.image&&'사진',d.price&&'정가'].filter(Boolean);
-  addSheet();toast(got.length?got.join('·')+' 불러왔어요':'가져올 정보가 없어요. 직접 입력해 주세요.');
+  addSheet();toast(got.length?got.join('·')+' 불러왔어요':bad?'이 사이트는 자동 불러오기를 막고 있어요. 직접 입력해 주세요.':'가져올 정보가 없어요. 직접 입력해 주세요.');
  }catch(e){b.textContent='불러오기';toast('자동으로 불러오지 못했어요. 직접 입력해 주세요.')}
 }
 document.addEventListener('click',e=>{
@@ -163,8 +169,9 @@ document.addEventListener('click',e=>{
  else if(a==='edit-cat'){const c=catOf(id);E={...c};catSheet()}
  else if(a==='new-cat'){E={id:uid(),name:'',icon:'ti-bookmark',c:Math.floor(Math.random()*PAL.length),isNew:true};catSheet()}
  else if(a==='pick'){E.c=+t.dataset.i;catSheet();const n=$('#cn');n.value=E.name}
+ else if(a==='ico'){const sc=document.querySelector('.sh').scrollTop;E.icon=t.dataset.i;catSheet();$('#cn').value=E.name;document.querySelector('.sh').scrollTop=sc}
  else if(a==='save-cat'){const n=E.name.trim();if(!n){toast('이름을 입력하세요');return}
-  if(E.isNew){S.cats.push({id:E.id,name:n,icon:E.icon,c:E.c})}else{const c=catOf(E.id);c.name=n;c.c=E.c}
+  if(E.isNew){S.cats.push({id:E.id,name:n,icon:E.icon,c:E.c})}else{const c=catOf(E.id);c.name=n;c.c=E.c;c.icon=E.icon}
   save();closeSheet();render()}
  else if(a==='del-cat'){const n=cnt(E.id);if(confirm(n?`저장한 ${n}개도 함께 삭제돼요. 삭제할까요?`:'이 항목을 삭제할까요?')){S.cats=S.cats.filter(c=>c.id!==E.id);S.items=S.items.filter(i=>i.cat!==E.id);save();closeSheet();render()}}
  else if(a==='add'){if(!S.cats.length){toast('먼저 항목을 만들어 주세요');return}A={id:null,cat:V.n==='cat'?V.cat:S.cats[0].id,url:'',title:'',price:'',img:'',memo:''};addSheet()}
