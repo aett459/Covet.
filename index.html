@@ -9,32 +9,34 @@
 <title>Covet.</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--t:#1c1c1a;--t2:#6b6a66;--t3:#9a9993;--line:#e8e6e1;--bg:#f4f3ef;--acc:#185FA5;--r:14px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:#fff;color:var(--t);font-family:Pretendard,-apple-system,sans-serif;font-size:15px}
-#app{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(env(safe-area-inset-bottom,0px) + 96px);position:relative}
+#app{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;padding:calc(env(safe-area-inset-top,0px) + 48px) 16px calc(env(safe-area-inset-bottom,0px) + 96px);position:relative}
 button,input,textarea{font:inherit;color:inherit}
 button{background:none;border:0;padding:0;cursor:pointer}
 input,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;outline:none}
 input:focus,textarea:focus{border-color:var(--acc)}
 .hd{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 16px;position:relative;min-height:32px}
-.logo{font-size:26px;font-weight:600;letter-spacing:-.5px}
+.logo{margin-left:26px;font-family:'DM Serif Display',serif;font-size:34px;font-weight:400;letter-spacing:0}
 .ic{display:flex;gap:16px;font-size:22px;color:var(--t2)}
 .ic i{cursor:pointer}
+.hd>span.ic{margin-right:12px}
 .ttl{font-size:17px;font-weight:600}
 .lnk{font-size:15px;color:var(--acc);font-weight:500}
-.srch{display:flex;align-items:center;background:var(--bg);border-radius:12px;padding:0 12px;height:44px;margin-bottom:14px}
+.srch{display:flex;align-items:center;background:#ececec;border-radius:12px;padding:0 14px;height:52px;margin-bottom:18px}
 .srch input{border:0;background:none;padding:0;height:100%}
 .srch i{font-size:19px;color:var(--t2)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 14px}
 .card{border-radius:var(--r);padding:0 12px;height:64px;display:flex;align-items:center;gap:8px;min-width:0;text-align:left;width:100%}
 .card>i{font-size:22px;flex:none}
 .card .n{min-width:0;font-size:13.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card .n span{font-weight:400}
-.mv{display:flex;flex-direction:column;gap:2px;margin-left:auto;flex:none}
+.mv{display:none}
 .mv button{width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.55);font-size:16px;display:flex;align-items:center;justify-content:center}
-.pop{position:absolute;right:0;top:38px;width:172px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px;z-index:20}
+.pop{position:absolute;right:12px;top:38px;width:172px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px;z-index:20}
 .pop button{display:flex;align-items:center;gap:10px;width:100%;padding:12px 10px;font-size:14.5px;text-align:left}
 .pop button+button{border-top:1px solid var(--line)}
 .pop i{font-size:18px}
@@ -174,6 +176,16 @@ document.addEventListener('click',e=>{
  else if(a==='ovclose'){if(e.target===t)closeSheet()}
 });
 render();
+(async()=>{try{
+ await document.fonts.load('340px "DM Serif Display"');
+ const N=512,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d');
+ x.fillStyle='#F7F2E8';x.fillRect(0,0,N,N);
+ x.fillStyle='#111111';x.font='340px "DM Serif Display",serif';x.textAlign='center';x.textBaseline='alphabetic';
+ const m=x.measureText('C');x.fillText('C',N/2,(N+m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2);
+ let l=document.querySelector('link[rel="apple-touch-icon"]');
+ if(!l){l=document.createElement('link');l.rel='apple-touch-icon';document.head.appendChild(l)}
+ l.href=c.toDataURL('image/png');
+}catch(e){}})();
 </script>
 </body>
 </html>
