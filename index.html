@@ -80,14 +80,15 @@ input:focus,textarea:focus{border-color:var(--acc)}
 <div id="layer"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
 <script>
-const PAL=[['#FBEAF0','#72243E','#993556'],['#EEEDFE','#3C3489','#534AB7'],['#E1F5EE','#085041','#0F6E56'],['#FAEEDA','#633806','#854F0B'],['#FAECE7','#712B13','#993C1D'],['#E6F1FB','#0C447C','#185FA5'],['#EAF3DE','#27500A','#3B6D11'],['#FCEBEB','#501313','#A32D2D'],['#F1EFE8','#2C2C2A','#5F5E5A'],['#F4C0D1','#4B1528','#72243E'],['#CECBF6','#26215C','#3C3489'],['#9FE1CB','#04342C','#085041']];
-const DEF=[['패션/쇼핑','ti-shirt',0],['레시피/맛집','ti-tools-kitchen-2',1],['뷰티/운동','ti-barbell',2],['인테리어/자취','ti-home',3],['사진/영상','ti-camera',1],['여행/위시리스트','ti-plane',4],['꿀잼/유머','ti-mood-smile',5],['쇼핑리스트','ti-shopping-cart',6]];
+const PAL=[['#FBEAF0','#72243E','#993556'],['#F4C0D1','#4B1528','#72243E'],['#FAECE7','#712B13','#993C1D'],['#FFE8D6','#7A3A12','#A04E1B'],['#F3DAD0','#6B2E1A','#8F4630'],['#FAEEDA','#633806','#854F0B'],['#FBF6D0','#5C4B00','#7D6700'],['#EAF3DE','#27500A','#3B6D11'],['#E4EDE3','#2E4A2D','#466B44'],['#E1F5EE','#085041','#0F6E56'],['#D3F0F0','#0B4F55','#11707A'],['#E6F1FB','#0C447C','#185FA5'],['#EEEDFE','#3C3489','#534AB7'],['#F5E3F7','#5B1F66','#7F3090'],['#F1EFE8','#2C2C2A','#5F5E5A'],['#E8E4E0','#3A332D','#5E544B'],['#EDEDED','#2E2E2E','#5A5A5A'],['#E6EAEE','#2B3A47','#46586A']];
+const DEF=[['패션/쇼핑','ti-shirt',0],['레시피/맛집','ti-tools-kitchen-2',12],['뷰티/운동','ti-barbell',9],['인테리어/자취','ti-home',5],['사진/영상','ti-camera',12],['여행/위시리스트','ti-plane',2],['꿀잼/유머','ti-mood-smile',11],['쇼핑리스트','ti-shopping-cart',7]];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
 let S=load(),V={n:'home',cat:null,q:'',pop:false};
 if(!S.ord){S.items.sort((a,b)=>(b.ts||0)-(a.ts||0));S.ord=1;save()}
-function load(){try{const s=JSON.parse(localStorage.getItem('covet'));if(s&&s.cats)return s}catch(e){}return{cats:DEF.map(d=>({id:uid(),name:d[0],icon:d[1],c:d[2]})),items:[]}}
+const PM=[0,12,9,5,2,11,7,2,14,1,12,9];
+function load(){try{const s=JSON.parse(localStorage.getItem('covet'));if(s&&s.cats){if(s.pv!==2){s.cats.forEach(c=>{c.c=PM[c.c]!=null?PM[c.c]:0});s.pv=2;try{localStorage.setItem('covet',JSON.stringify(s))}catch(e){}}return s}}catch(e){}return{pv:2,cats:DEF.map(d=>({id:uid(),name:d[0],icon:d[1],c:d[2]})),items:[]}}
 function save(){try{localStorage.setItem('covet',JSON.stringify(S))}catch(e){toast('저장 공간이 부족해요')}}
 const cnt=id=>S.items.filter(i=>i.cat===id).length;
 const catOf=id=>S.cats.find(c=>c.id===id);
