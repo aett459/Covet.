@@ -36,7 +36,7 @@ input:focus,textarea:focus{border-color:var(--acc)}
 .card .n span{font-weight:400}
 .mv{display:none}
 .mv button{width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.55);font-size:16px;display:flex;align-items:center;justify-content:center}
-.pop{position:absolute;right:12px;top:38px;width:172px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px;z-index:20}
+.pop{position:absolute;right:12px;top:38px;width:190px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px;z-index:20}
 .pop button{display:flex;align-items:center;gap:10px;width:100%;padding:12px 10px;font-size:14.5px;text-align:left}
 .pop button+button{border-top:1px solid var(--line)}
 .pop i{font-size:18px}
@@ -72,6 +72,7 @@ input:focus,textarea:focus{border-color:var(--acc)}
 .pv .f{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
 .pv input{padding:7px 10px;font-size:14px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:100px;background:var(--t);color:#fff;font-size:14px;padding:11px 18px;border-radius:12px;z-index:50;max-width:88%;text-align:center}
+.bk{display:flex;align-items:center;gap:10px;background:#FFF4D6;color:#5C4B00;border-radius:12px;padding:11px 14px;margin:0 0 14px;font-size:13.5px}.bk span{flex:1}.bk button{color:var(--acc);font-weight:600;font-size:13.5px}
 .sortable-ghost{opacity:.35}.hint{font-size:13px;color:var(--t3);margin:-6px 2px 12px}
 </style>
 </head>
@@ -93,13 +94,56 @@ function save(){try{localStorage.setItem('covet',JSON.stringify(S))}catch(e){toa
 const cnt=id=>S.items.filter(i=>i.cat===id).length;
 const catOf=id=>S.cats.find(c=>c.id===id);
 function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2400)}
+const BK_KEY='covet_lastbackup',BK_DAYS=7;
+function bkLast(){try{return +localStorage.getItem(BK_KEY)||0}catch(e){return 0}}
+function bkBanner(){
+ if(!S.items.length)return'';
+ const l=bkLast(),d=l?Math.floor((Date.now()-l)/864e5):null;
+ if(l&&d<BK_DAYS)return'';
+ return`<div class="bk"><i class="ti ti-alert-circle" style="font-size:20px"></i><span>${l?'마지막 백업이 '+d+'일 전이에요.':'아직 백업한 적이 없어요.'} 백업해 두세요.</span><button data-a="bk-out">백업</button></div>`
+}
+async function bkExport(){
+ const stamp=new Date().toISOString().slice(0,10);
+ const name='covet-backup-'+stamp+'.json';
+ const blob=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});
+ let done=false;
+ try{
+  const f=new File([blob],name,{type:'application/json'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});done=true}
+ }catch(e){if(e&&e.name==='AbortError')return}
+ if(!done){
+  const u=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),4000);
+ }
+ try{localStorage.setItem(BK_KEY,String(Date.now()))}catch(e){}
+ toast('백업 파일을 만들었어요');render();
+}
+function bkImport(){
+ const inp=document.createElement('input');inp.type='file';inp.accept='.json,application/json';
+ inp.onchange=()=>{
+  const f=inp.files&&inp.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+   try{
+    const d=JSON.parse(r.result);
+    if(!d||!Array.isArray(d.cats)||!Array.isArray(d.items))throw 0;
+    if(!confirm('백업 파일로 복원할까요?\n현재 데이터는 사라지고 항목 '+d.cats.length+'개, 저장 '+d.items.length+'개로 바뀌어요.'))return;
+    S=d;if(!S.pv)S.pv=2;if(!S.ord)S.ord=1;
+    save();V={n:'home',cat:null,q:'',pop:false};render();toast('복원했어요');
+   }catch(e){toast('올바른 백업 파일이 아니에요')}
+  };
+  r.readAsText(f);
+ };
+ inp.click();
+}
 function fmtPrice(p,cur){p=String(p||'').trim();if(!p)return'';if(/^[\d.,]+$/.test(p)){const n=Number(p.replace(/,/g,''));if(!isNaN(n)){const s=n.toLocaleString('ko-KR');return(!cur||cur==='KRW')?s+'원':cur+' '+s}}return p}
 function cardHTML(c,extra){const p=PAL[c.c]||PAL[0];return`<div class="card" style="background:${p[0]};color:${p[1]}"${extra||''}><i class="ti ${c.icon}"></i><div class="n">${esc(c.name)} <span style="color:${p[2]}">(${cnt(c.id)})</span></div>`}
 function itemHTML(i){return`<div class="it" data-id="${i.id}">${i.img?`<img class="im" src="${esc(i.img)}" referrerpolicy="no-referrer" alt="" onerror="this.outerHTML='<div class=\\'im\\'><i class=\\'ti ti-photo\\'></i></div>'">`:`<div class="im"><i class="ti ti-photo"></i></div>`}<div class="b"><div class="tt">${esc(i.title||i.url||'제목 없음')}</div>${i.price?`<div class="pr">${esc(i.price)}</div>`:''}${i.memo?`<div class="mm">${esc(i.memo)}</div>`:''}<div class="ac">${i.url?`<a href="${esc(i.url)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">사이트 열기</a>`:''}<button data-a="edit-item" data-id="${i.id}" style="color:inherit">수정</button><button class="del" data-a="del-item" data-id="${i.id}">삭제</button></div></div></div>`}
 function render(){
  const a=$('#app');let h='';
  if(V.n==='home'){
-  h=`<div class="hd"><span class="logo">Covet.</span><span class="ic"><i class="ti ti-settings" data-a="gear" role="button" aria-label="설정"></i></span>${V.pop?`<div class="pop"><button data-a="reorder"><i class="ti ti-layout-grid"></i>배치 편집</button><button data-a="editlist"><i class="ti ti-edit"></i>항목 수정</button></div>`:''}</div><div class="srch"><input id="q" type="search" placeholder="제목, URL, 메모로 검색" value="${esc(V.q)}"><i class="ti ti-search"></i></div><div id="res"></div><button class="fab" data-a="add" aria-label="추가"><i class="ti ti-plus"></i></button>`;
+  h=`<div class="hd"><span class="logo">Covet.</span><span class="ic"><i class="ti ti-settings" data-a="gear" role="button" aria-label="설정"></i></span>${V.pop?`<div class="pop"><button data-a="reorder"><i class="ti ti-layout-grid"></i>배치 편집</button><button data-a="editlist"><i class="ti ti-edit"></i>항목 수정</button><button data-a="bk-out"><i class="ti ti-download"></i>백업 내보내기</button><button data-a="bk-in"><i class="ti ti-upload"></i>백업 가져오기</button></div>`:''}</div>${bkBanner()}<div class="srch"><input id="q" type="search" placeholder="제목, URL, 메모로 검색" value="${esc(V.q)}"><i class="ti ti-search"></i></div><div id="res"></div><button class="fab" data-a="add" aria-label="추가"><i class="ti ti-plus"></i></button>`;
  }else if(V.n==='cat'){
   const c=catOf(V.cat),its=S.items.filter(i=>i.cat===V.cat);
   h=`<div class="hd"><button data-a="home" class="ic" aria-label="뒤로"><i class="ti ti-chevron-left"></i></button><span class="ttl">${esc(c.name)} (${its.length})</span><span style="width:22px"></span></div>${its.length?`<div id="isort">${its.map(itemHTML).join('')}</div>`:'<div class="empty">아직 저장한 게 없어요.<br>+ 버튼으로 첫 항목을 추가해 보세요.</div>'}<button class="fab" data-a="add" aria-label="추가"><i class="ti ti-plus"></i></button>`;
@@ -162,7 +206,9 @@ document.addEventListener('click',e=>{
  const a=t.dataset.a,id=t.dataset.id;
  if(a==='gear'){V.pop=!V.pop;render();return}
  if(V.pop&&a!=='reorder'&&a!=='editlist'){V.pop=false}
- if(a==='reorder'){go('reorder')}
+ if(a==='bk-out'){bkExport();render()}
+ else if(a==='bk-in'){bkImport();render()}
+ else if(a==='reorder'){go('reorder')}
  else if(a==='editlist'){go('editlist')}
  else if(a==='home'){back()}
  else if(a==='open'){go('cat',id)}
