@@ -75,6 +75,7 @@ input:focus,textarea:focus{border-color:var(--acc)}
 .pv input{padding:7px 10px;font-size:14px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:100px;background:var(--t);color:var(--on-t);font-size:14px;padding:11px 18px;border-radius:12px;z-index:50;max-width:88%;text-align:center}
 .bk{display:flex;align-items:center;gap:10px;background:var(--bkbg);color:var(--bkt);border-radius:12px;padding:11px 14px;margin:0 0 14px;font-size:13.5px}.bk span{flex:1}.bk button{color:var(--acc);font-weight:600;font-size:13.5px}
+.pvb{display:flex;gap:8px;margin-top:8px}.btn2 i{margin-right:6px;vertical-align:-2px}#ai{display:block;flex:none;line-height:0}
 .sortable-ghost{opacity:.35}.hint{font-size:13px;color:var(--t3);margin:-6px 2px 12px}
 .pc{background:var(--b);color:var(--f)}.pc .ct{color:var(--a)}.chip.pc{border-color:var(--a)}
 @media(prefers-color-scheme:dark){.pc{background:var(--db);color:var(--df)}.pc .ct{color:var(--df);opacity:.72}.chip.pc{border-color:var(--df)}}
@@ -95,7 +96,7 @@ let S=load(),V={n:'home',cat:null,q:'',pop:false};
 if(!S.ord){S.items.sort((a,b)=>(b.ts||0)-(a.ts||0));S.ord=1;save()}
 const PM=[0,12,9,5,2,11,7,2,14,1,12,9];
 function load(){try{const s=JSON.parse(localStorage.getItem('covet'));if(s&&s.cats){if(s.pv!==2){s.cats.forEach(c=>{c.c=PM[c.c]!=null?PM[c.c]:0});s.pv=2;try{localStorage.setItem('covet',JSON.stringify(s))}catch(e){}}return s}}catch(e){}return{pv:2,cats:DEF.map(d=>({id:uid(),name:d[0],icon:d[1],c:d[2]})),items:[]}}
-function save(){try{localStorage.setItem('covet',JSON.stringify(S))}catch(e){toast('저장 공간이 부족해요')}}
+function save(){try{localStorage.setItem('covet',JSON.stringify(S));return true}catch(e){toast('저장 공간이 부족해서 저장하지 못했어요. 백업 후 사진을 정리해 주세요');return false}}
 const cnt=id=>S.items.filter(i=>i.cat===id).length;
 const catOf=id=>S.cats.find(c=>c.id===id);
 function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2400)}
@@ -188,10 +189,13 @@ function catSheet(){
 let A=null;
 function addSheet(){
  const keep=A;
- sheet(`<div class="hd" style="margin-bottom:8px"><button data-a="close" class="ic"><i class="ti ti-x"></i></button><span class="ttl">${A.id?'수정':'추가'}</span><span style="width:22px"></span></div><div class="lb" style="margin-top:4px">항목</div><div class="chips">${S.cats.map(c=>{const p=PAL[c.c];const on=c.id===A.cat;return`<button class="chip${on?' pc':''}" data-a="selcat" data-id="${c.id}" style="${on?pv(p):''}">${esc(c.name)}</button>`}).join('')}</div><div class="lb">판매 사이트 링크</div><div style="display:flex;gap:8px"><input id="au" type="url" inputmode="url" placeholder="https://" value="${esc(A.url)}"><button class="btn2" data-a="fetch" id="fb">불러오기</button></div><div class="pv"><div id="ai">${imgHTML(A.img)}</div><div class="f"><input id="at" placeholder="상품 이름" value="${esc(A.title)}"><input id="ap" placeholder="정가 (예: 39,000원)" value="${esc(A.price)}"><input id="aim" placeholder="대표 사진 주소" value="${esc(A.img)}"></div></div><div class="lb">메모</div><textarea id="am" rows="3" placeholder="사이즈, 색상, 사고 싶은 이유">${esc(A.memo)}</textarea><button class="btn" data-a="save-item">저장</button>`);
+ sheet(`<div class="hd" style="margin-bottom:8px"><button data-a="close" class="ic"><i class="ti ti-x"></i></button><span class="ttl">${A.id?'수정':'추가'}</span><span style="width:22px"></span></div><div class="lb" style="margin-top:4px">항목</div><div class="chips">${S.cats.map(c=>{const p=PAL[c.c];const on=c.id===A.cat;return`<button class="chip${on?' pc':''}" data-a="selcat" data-id="${c.id}" style="${on?pv(p):''}">${esc(c.name)}</button>`}).join('')}</div><div class="lb">판매 사이트 링크</div><div style="display:flex;gap:8px"><input id="au" type="url" inputmode="url" placeholder="https://" value="${esc(A.url)}"><button class="btn2" data-a="fetch" id="fb">불러오기</button></div><div class="pv"><button type="button" id="ai" data-a="photo" aria-label="내 사진 올리기">${imgHTML(A.img)}</button><div class="f"><input id="at" placeholder="상품 이름" value="${esc(A.title)}"><input id="ap" placeholder="정가 (예: 39,000원)" value="${esc(A.price)}"><input id="aim" placeholder="${own(A.img)?'내 사진 사용 중':'대표 사진 주소'}" value="${own(A.img)?'':esc(A.img)}"></div></div><div class="pvb"><button type="button" class="btn2" data-a="photo"><i class="ti ti-camera"></i>내 사진 올리기</button>${A.img?'<button type="button" class="btn2" data-a="photo-clear">사진 지우기</button>':''}</div><div class="lb">메모</div><textarea id="am" rows="3" placeholder="사이즈, 색상, 사고 싶은 이유">${esc(A.memo)}</textarea><button class="btn" data-a="save-item">저장</button>`);
 }
+const own=u=>/^data:image\//.test(u||'');
+function shrink(f,max=400){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image();i.onerror=()=>{URL.revokeObjectURL(u);no(new Error('decode'))};i.onload=()=>{URL.revokeObjectURL(u);try{const w=i.naturalWidth,h=i.naturalHeight,k=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);let q=.82,o=c.toDataURL('image/jpeg',q);while(o.length>90000&&q>.5){q-=.1;o=c.toDataURL('image/jpeg',q)}ok(o)}catch(e){no(e)}};i.src=u})}
+function pickPhoto(){const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.onchange=async()=>{const f=inp.files&&inp.files[0];if(!f)return;try{const d=await shrink(f);if(!$('.sh'))return;readAdd();A.img=d;addSheet();toast('사진을 추가했어요')}catch(e){toast('사진을 불러오지 못했어요')}};inp.click()}
 function imgHTML(u){return u?`<img class="im" src="${esc(u)}" referrerpolicy="no-referrer" alt="" onerror="this.outerHTML='<div class=\\'im\\'><i class=\\'ti ti-photo\\'></i></div>'">`:'<div class="im"><i class="ti ti-photo"></i></div>'}
-function readAdd(){A.url=$('#au').value.trim();A.title=$('#at').value.trim();A.price=$('#ap').value.trim();A.img=$('#aim').value.trim();A.memo=$('#am').value}
+function readAdd(){A.url=$('#au').value.trim();A.title=$('#at').value.trim();A.price=$('#ap').value.trim();{const v=$('#aim').value.trim();if(v||!own(A.img))A.img=v}A.memo=$('#am').value}
 async function fetchPreview(){
  readAdd();
  if(!/^https?:\/\//i.test(A.url)){toast('https://로 시작하는 링크를 입력하세요');return}
@@ -200,7 +204,7 @@ async function fetchPreview(){
   const r=await fetch('/api/preview?url='+encodeURIComponent(A.url));
   if(!r.ok)throw 0;const d=await r.json();
   const bad=/access denied|forbidden|just a moment|captcha|robot|attention required/i.test(d.title||'');if(bad){d.title=d.image=d.price=''}
-  if(d.title)A.title=d.title;if(d.image)A.img=d.image;if(d.price)A.price=fmtPrice(d.price,d.currency);
+  if(d.title)A.title=d.title;if(d.image&&!own(A.img))A.img=d.image;if(d.price)A.price=fmtPrice(d.price,d.currency);
   const got=[d.title&&'이름',d.image&&'사진',d.price&&'정가'].filter(Boolean);
   addSheet();toast(got.length?got.join('·')+' 불러왔어요':bad?'이 사이트는 자동 불러오기를 막고 있어요. 직접 입력해 주세요.':'가져올 정보가 없어요. 직접 입력해 주세요.');
  }catch(e){b.textContent='불러오기';toast('자동으로 불러오지 못했어요. 직접 입력해 주세요.')}
@@ -229,9 +233,11 @@ document.addEventListener('click',e=>{
  else if(a==='add'){if(!S.cats.length){toast('먼저 항목을 만들어 주세요');return}A={id:null,cat:V.n==='cat'?V.cat:S.cats[0].id,url:'',title:'',price:'',img:'',memo:''};addSheet()}
  else if(a==='selcat'){readAdd();A.cat=id;addSheet()}
  else if(a==='fetch'){fetchPreview()}
+ else if(a==='photo'){readAdd();pickPhoto()}
+ else if(a==='photo-clear'){readAdd();A.img='';addSheet()}
  else if(a==='save-item'){readAdd();if(!A.url&&!A.title&&!A.memo){toast('링크, 이름, 메모 중 하나는 입력하세요');return}
   if(A.id){Object.assign(S.items.find(i=>i.id===A.id),A)}else{S.items.unshift({...A,id:uid(),ts:Date.now()})}
-  save();closeSheet();render();toast('저장했어요')}
+  const ok=save();closeSheet();render();if(ok)toast('저장했어요')}
  else if(a==='edit-item'){A={...S.items.find(i=>i.id===id)};addSheet()}
  else if(a==='del-item'){if(confirm('삭제할까요?')){S.items=S.items.filter(i=>i.id!==id);save();render()}}
  else if(a==='close'){closeSheet()}
