@@ -54,6 +54,7 @@ input:focus,textarea:focus{border-color:var(--acc)}
 .it .mm{font-size:13px;color:var(--t3);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .it .ac{position:absolute;left:0;top:46px;display:flex;gap:14px;font-size:13px;line-height:1.3;color:var(--acc)}
 .it .ac .del{color:var(--danger)}
+.it .dt{position:absolute;right:0;top:46px;font-size:12px;line-height:1.3;color:var(--t3);white-space:nowrap}
 .empty{text-align:center;color:var(--t3);padding:48px 0;font-size:14px}
 .ov{position:fixed;inset:0;background:var(--ov);z-index:30;display:flex;align-items:flex-end;justify-content:center}
 .sh{background:var(--surface);width:100%;max-width:480px;max-height:92vh;max-height:92dvh;overflow:auto;border-radius:22px 22px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom,0px) + 20px)}
@@ -145,7 +146,8 @@ function bkImport(){
 }
 function fmtPrice(p,cur){p=String(p||'').trim();if(!p)return'';if(/^[\d.,]+$/.test(p)){const n=Number(p.replace(/,/g,''));if(!isNaN(n)){const s=n.toLocaleString('ko-KR');return(!cur||cur==='KRW')?s+'원':cur+' '+s}}return p}
 function cardHTML(c,extra){const p=PAL[c.c]||PAL[0];return`<div class="card pc" style="${pv(p)}"${extra||''}><i class="ti ${c.icon}"></i><div class="n">${esc(c.name)} <span class="ct">(${cnt(c.id)})</span></div>`}
-function itemHTML(i){return`<div class="it" data-id="${i.id}">${i.img?`<img class="im" src="${esc(i.img)}" referrerpolicy="no-referrer" alt="" onerror="this.outerHTML='<div class=\\'im\\'><i class=\\'ti ti-photo\\'></i></div>'">`:`<div class="im"><i class="ti ti-photo"></i></div>`}<div class="b${i.url?' hl':''}"><div class="r1"><div class="tt">${esc(i.title||i.url||'제목 없음')}</div>${i.url?`<a class="lk" href="${esc(i.url)}" target="_blank" rel="noopener">사이트 열기</a>`:''}</div><div class="r2"><div class="mm">${esc(i.memo||'')}</div><div class="pr">${esc(i.price||'')}</div></div><div class="ac"><button data-a="edit-item" data-id="${i.id}" style="color:inherit">수정</button><button class="del" data-a="del-item" data-id="${i.id}">삭제</button></div></div></div>`}
+function fmtDate(t){if(!t)return'';const d=new Date(t);if(isNaN(d))return'';const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'.'+p(d.getMonth()+1)+'.'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())}
+function itemHTML(i){return`<div class="it" data-id="${i.id}">${i.img?`<img class="im" src="${esc(i.img)}" referrerpolicy="no-referrer" alt="" onerror="this.outerHTML='<div class=\\'im\\'><i class=\\'ti ti-photo\\'></i></div>'">`:`<div class="im"><i class="ti ti-photo"></i></div>`}<div class="b${i.url?' hl':''}"><div class="r1"><div class="tt">${esc(i.title||i.url||'제목 없음')}</div>${i.url?`<a class="lk" href="${esc(i.url)}" target="_blank" rel="noopener">사이트 열기</a>`:''}</div><div class="r2"><div class="mm">${esc(i.memo||'')}</div><div class="pr">${esc(i.price||'')}</div></div><div class="ac"><button data-a="edit-item" data-id="${i.id}" style="color:inherit">수정</button><button class="del" data-a="del-item" data-id="${i.id}">삭제</button></div>${i.ts?`<div class="dt">${fmtDate(i.ts)}</div>`:''}</div></div>`}
 function render(){
  const a=$('#app');let h='';
  if(V.n==='home'){
