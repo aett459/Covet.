@@ -12,8 +12,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--t:#1c1c1a;--t2:#6b6a66;--t3:#9a9993;--line:#e8e6e1;--bg:#f4f3ef;--acc:#185FA5;--r:14px;--page:#fff;--surface:#fff;--im:#fff;--srch:#ececec;--on-t:#fff;--danger:#A32D2D;--mvbg:rgba(255,255,255,.55);--ov:rgba(0,0,0,.4);--bkbg:#FFF4D6;--bkt:#5C4B00}
-@media(prefers-color-scheme:dark){:root{--t:#ecebe6;--t2:#a8a79f;--t3:#8a8982;--line:#33332f;--bg:#1d1d1b;--acc:#7DB6EE;--page:#121211;--surface:#1e1e1c;--im:#2a2a27;--srch:#242422;--on-t:#121211;--danger:#F28B82;--mvbg:rgba(0,0,0,.35);--ov:rgba(0,0,0,.6);--bkbg:#3a3318;--bkt:#f1dc8c}}
+:root{color-scheme:light dark;--t:#1c1c1a;--t2:#6b6a66;--t3:#9a9993;--line:#e8e6e1;--bg:#f4f3ef;--acc:#185FA5;--r:14px;--page:#fff;--surface:#fff;--im:#fff;--srch:#ececec;--on-t:#fff;--danger:#A32D2D;--mvbg:rgba(255,255,255,.55);--ov:rgba(0,0,0,.4);--bkbg:#FFF4D6;--bkt:#5C4B00;--tint:#FCEBEB}
+@media(prefers-color-scheme:dark){:root{--t:#ecebe6;--t2:#a8a79f;--t3:#8a8982;--line:#33332f;--bg:#1d1d1b;--acc:#7DB6EE;--page:#121211;--surface:#1e1e1c;--im:#2a2a27;--srch:#242422;--on-t:#121211;--danger:#F28B82;--mvbg:rgba(0,0,0,.35);--ov:rgba(0,0,0,.6);--bkbg:#3a3318;--bkt:#f1dc8c;--tint:#3a1f1d}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--page);color:var(--t);font-family:Pretendard,-apple-system,sans-serif;font-size:15px}
 #app{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;padding:calc(env(safe-area-inset-top,0px) + 48px) 16px calc(env(safe-area-inset-bottom,0px) + 96px);position:relative}
@@ -83,6 +83,16 @@ input:focus,textarea:focus{border-color:var(--acc)}
 .sortable-ghost{opacity:.35}.hint{font-size:13px;color:var(--t3);margin:-6px 2px 12px}
 .pc{background:var(--b);color:var(--f)}.pc .ct{color:var(--a)}.chip.pc{border-color:var(--a)}
 @media(prefers-color-scheme:dark){.pc{background:var(--db);color:var(--df)}.pc .ct{color:var(--df);opacity:.72}.chip.pc{border-color:var(--df)}}
+.cfo{position:fixed;inset:0;background:var(--ov);z-index:60;display:flex;align-items:center;justify-content:center;padding:24px}
+.cfb{background:var(--surface);width:100%;max-width:290px;border-radius:20px;padding:14px;animation:cfp .18s ease-out}
+@keyframes cfp{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
+.cfp{display:flex;align-items:center;gap:12px;background:var(--bg);border-radius:12px;padding:10px}
+.cfp img,.cfp .im0{width:56px;height:56px;border-radius:8px;object-fit:cover;background:var(--im);flex:none;display:flex;align-items:center;justify-content:center;color:var(--t3);font-size:22px}
+.cfp .tx{min-width:0}.cfp .tx b{display:block;font-weight:500;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cfp .tx span{font-size:13px;color:var(--t2)}
+.cfm{margin:12px 2px 0;font-size:15px;line-height:1.5;text-align:center}
+.cfw{display:flex;align-items:center;gap:10px;margin-top:14px;background:var(--tint);color:var(--danger);border-radius:12px;padding:11px 14px;font-size:13.5px}.cfw i{font-size:20px}
+.cfs{display:flex;gap:8px;margin-top:14px}.cfs button{flex:1;height:42px;border-radius:12px;font-weight:500;font-size:14.5px}
+.cfc{border:1px solid var(--line)}.cfd{background:var(--tint);color:var(--danger)}
 </style>
 </head>
 <body>
@@ -150,7 +160,9 @@ function bkImport(){
 function fmtPrice(p,cur){p=String(p||'').trim();if(!p)return'';if(/^[\d.,]+$/.test(p)){const n=Number(p.replace(/,/g,''));if(!isNaN(n)){const s=n.toLocaleString('ko-KR');return(!cur||cur==='KRW')?s+'원':cur+' '+s}}return p}
 function cardHTML(c,extra){const p=PAL[c.c]||PAL[0];return`<div class="card pc" style="${pv(p)}"${extra||''}><i class="ti ${c.icon}"></i><div class="n">${esc(c.name)} <span class="ct">(${cnt(c.id)})</span></div>`}
 function fmtDate(t){if(!t)return'';const d=new Date(t);if(isNaN(d))return'';const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'.'+p(d.getMonth()+1)+'.'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())}
-function itemHTML(i){return`<div class="it" data-id="${i.id}">${i.img?`<img class="im" src="${esc(i.img)}" referrerpolicy="no-referrer" alt="" onerror="this.outerHTML='<div class=\\'im\\'><i class=\\'ti ti-photo\\'></i></div>'">`:`<div class="im"><i class="ti ti-photo"></i></div>`}<div class="b${i.url?' hl':''}"><div class="r1"><div class="tt">${esc(i.title||i.url||'제목 없음')}</div>${i.url?`<a class="lk" href="${esc(i.url)}" target="_blank" rel="noopener">사이트 열기</a>`:''}</div><div class="r2"><div class="mm">${esc(i.memo||'')}</div><div class="pr">${esc(i.price||'')}</div></div><div class="ac"><button data-a="edit-item" data-id="${i.id}" style="color:inherit">수정</button><button class="del" data-a="del-item" data-id="${i.id}">삭제</button></div>${i.ts?`<div class="dt">${fmtDate(i.ts)}</div>`:''}</div></div>`}
+const isBuy=id=>{const c=catOf(id);return !!c&&c.name.trim()==='구매'};
+function cfm(o){const d=document.createElement('div');d.className='cfo';d.innerHTML=`<div class="cfb">${o.pv||''}<p class="cfm"${o.pv?'':' style="margin-top:6px"'}>${o.msg}</p>${o.warn?`<div class="cfw"><i class="ti ti-alert-circle"></i><span>${o.warn}</span></div>`:''}<div class="cfs"><button class="cfc">취소</button><button class="cfd">삭제</button></div></div>`;const x=()=>d.remove();d.addEventListener('click',e=>{e.stopPropagation();if(e.target===d)x()});d.querySelector('.cfc').onclick=x;d.querySelector('.cfd').onclick=()=>{x();o.ok()};document.body.appendChild(d)}
+function itemHTML(i){return`<div class="it" data-id="${i.id}">${i.img?`<img class="im" src="${esc(i.img)}" referrerpolicy="no-referrer" alt="" onerror="this.outerHTML='<div class=\\'im\\'><i class=\\'ti ti-photo\\'></i></div>'">`:`<div class="im"><i class="ti ti-photo"></i></div>`}<div class="b${i.url?' hl':''}"><div class="r1"><div class="tt">${esc(i.title||i.url||'제목 없음')}</div>${i.url?`<a class="lk" href="${esc(i.url)}" target="_blank" rel="noopener">사이트 열기</a>`:''}</div><div class="r2"><div class="mm">${esc(i.memo||'')}</div><div class="pr">${esc(i.price||'')}</div></div><div class="ac"><button data-a="edit-item" data-id="${i.id}" style="color:inherit">수정</button>${isBuy(i.cat)?'':`<button data-a="buy-item" data-id="${i.id}" style="color:inherit">구매</button>`}<button class="del" data-a="del-item" data-id="${i.id}">삭제</button></div>${i.ts?`<div class="dt">${fmtDate(i.ts)}</div>`:''}</div></div>`}
 function render(){
  const a=$('#app');let h='';
  if(V.n==='home'){
@@ -241,7 +253,7 @@ document.addEventListener('click',e=>{
  else if(a==='save-cat'){const n=E.name.trim();if(!n){toast('이름을 입력하세요');return}
   if(E.isNew){S.cats.push({id:E.id,name:n,icon:E.icon,c:E.c})}else{const c=catOf(E.id);c.name=n;c.c=E.c;c.icon=E.icon}
   save();closeSheet();render()}
- else if(a==='del-cat'){const n=cnt(E.id);if(confirm(n?`저장한 ${n}개도 함께 삭제돼요. 삭제할까요?`:'이 항목을 삭제할까요?')){S.cats=S.cats.filter(c=>c.id!==E.id);S.items=S.items.filter(i=>i.cat!==E.id);save();closeSheet();render()}}
+ else if(a==='del-cat'){const n=cnt(E.id);const cid=E.id;cfm({msg:`‘${esc(E.name)}’ 항목을 삭제할까요?`,warn:n?`저장한 ${n}개도 함께 삭제돼요.`:'',ok:()=>{S.cats=S.cats.filter(c=>c.id!==cid);S.items=S.items.filter(i=>i.cat!==cid);save();closeSheet();render()}})}
  else if(a==='add'){if(!S.cats.length){toast('먼저 항목을 만들어 주세요');return}A={id:null,cat:V.n==='cat'?V.cat:S.cats[0].id,url:'',title:'',price:'',img:'',memo:''};addSheet()}
  else if(a==='selcat'){readAdd();A.cat=id;addSheet()}
  else if(a==='fetch'){fetchPreview()}
@@ -251,7 +263,8 @@ document.addEventListener('click',e=>{
   if(A.id){Object.assign(S.items.find(i=>i.id===A.id),A)}else{S.items.unshift({...A,id:uid(),ts:Date.now()})}
   const ok=save();closeSheet();render();if(ok)toast('저장했어요')}
  else if(a==='edit-item'){A={...S.items.find(i=>i.id===id)};addSheet()}
- else if(a==='del-item'){if(confirm('삭제할까요?')){S.items=S.items.filter(i=>i.id!==id);save();render()}}
+ else if(a==='del-item'){const it=S.items.find(i=>i.id===id);if(!it)return;cfm({pv:`<div class="cfp">${it.img?`<img src="${esc(it.img)}" referrerpolicy="no-referrer" alt="">`:`<div class="im0"><i class="ti ti-photo"></i></div>`}<div class="tx"><b>${esc(it.title||it.url||'제목 없음')}</b><span>${esc(it.price||'')}</span></div></div>`,msg:'이 저장을 삭제할까요?',ok:()=>{S.items=S.items.filter(i=>i.id!==id);save();render()}})}
+ else if(a==='buy-item'){const it=S.items.find(i=>i.id===id);if(!it)return;let c=S.cats.find(c=>c.name.trim()==='구매');if(!c){c={id:uid(),name:'구매',icon:'ti-shopping-bag',c:7};S.cats.push(c)}S.items=S.items.filter(i=>i.id!==id);it.cat=c.id;S.items.unshift(it);if(save()){render();toast('구매로 옮겼어요')}}
  else if(a==='close'){closeSheet()}
  else if(a==='ovclose'){if(e.target===t)closeSheet()}
 });
