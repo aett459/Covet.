@@ -56,7 +56,7 @@ input:focus,textarea:focus{border-color:var(--acc)}
 .it .pr{font-size:14px;color:var(--t2);white-space:nowrap;flex:none}
 .it .mm{font-size:13px;color:var(--t3);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .it .ac{position:absolute;left:0;top:46px;display:flex;gap:14px;font-size:13px;line-height:1.3;color:var(--acc)}
-.it .ac{top:43px;align-items:center}.it .ac .del{color:var(--danger)}.it .ac .buy{background:var(--tint2);color:var(--acc)!important;font-weight:600;padding:3px 10px;border-radius:14px;display:inline-flex;align-items:center;gap:3px}.it .ac .buy i{font-size:14px}.it .ac .buy:active{transform:scale(.96)}
+.it .ac .del{color:var(--danger)}
 .it .dt{position:absolute;right:0;top:46px;font-size:12px;line-height:1.3;color:var(--t3);white-space:nowrap}
 .empty{text-align:center;color:var(--t3);padding:48px 0;font-size:14px}
 .ov{position:fixed;inset:0;background:var(--ov);z-index:30;display:flex;align-items:flex-end;justify-content:center}
@@ -92,7 +92,7 @@ input:focus,textarea:focus{border-color:var(--acc)}
 .cfm{margin:12px 2px 0;font-size:15px;line-height:1.5;text-align:center}
 .cfw{display:flex;align-items:center;gap:10px;margin-top:14px;background:var(--tint);color:var(--danger);border-radius:12px;padding:11px 14px;font-size:13.5px}.cfw i{font-size:20px}
 .cfs{display:flex;gap:8px;margin-top:14px}.cfs button{flex:1;height:42px;border-radius:12px;font-weight:500;font-size:14.5px}
-.cfc{border:1px solid var(--line)}.cfd{background:var(--danger);color:var(--on-t)}.cfi{width:48px;height:48px;border-radius:50%;background:var(--tint);color:var(--danger);display:flex;align-items:center;justify-content:center;font-size:24px;margin:6px auto 14px}.cfp .im0.pc{background:var(--b);color:var(--f)}@media(prefers-color-scheme:dark){.cfp .im0.pc{background:var(--db);color:var(--df)}}
+.cfc{border:1px solid var(--line)}.cfd{background:var(--tint);color:var(--danger)}.cfi{width:48px;height:48px;border-radius:50%;background:var(--tint);color:var(--danger);display:flex;align-items:center;justify-content:center;font-size:24px;margin:6px auto 14px}.cfp .im0.pc{background:var(--b);color:var(--f)}@media(prefers-color-scheme:dark){.cfp .im0.pc{background:var(--db);color:var(--df)}}
 </style>
 </head>
 <body>
@@ -162,7 +162,7 @@ function cardHTML(c,extra){const p=PAL[c.c]||PAL[0];return`<div class="card pc" 
 function fmtDate(t){if(!t)return'';const d=new Date(t);if(isNaN(d))return'';const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'.'+p(d.getMonth()+1)+'.'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())}
 const isBuy=id=>{const c=catOf(id);return !!c&&c.name.trim()==='구매'};
 function cfm(o){const d=document.createElement('div');d.className='cfo';d.innerHTML=`<div class="cfb"><div class="cfi"><i class="ti ti-trash"></i></div>${o.pv||''}<p class="cfm"${o.pv?'':' style="margin-top:6px"'}>${o.msg}</p>${o.warn?`<div class="cfw"><i class="ti ti-alert-circle"></i><span>${o.warn}</span></div>`:''}<div class="cfs"><button class="cfc">취소</button><button class="cfd">삭제</button></div></div>`;const x=()=>d.remove();d.addEventListener('click',e=>{e.stopPropagation();if(e.target===d)x()});d.querySelector('.cfc').onclick=x;d.querySelector('.cfd').onclick=()=>{x();o.ok()};document.body.appendChild(d)}
-function itemHTML(i){return`<div class="it" data-id="${i.id}">${i.img?`<img class="im" src="${esc(i.img)}" referrerpolicy="no-referrer" alt="" onerror="this.outerHTML='<div class=\\'im\\'><i class=\\'ti ti-photo\\'></i></div>'">`:`<div class="im"><i class="ti ti-photo"></i></div>`}<div class="b${i.url?' hl':''}"><div class="r1"><div class="tt">${esc(i.title||i.url||'제목 없음')}</div>${i.url?`<a class="lk" href="${esc(i.url)}" target="_blank" rel="noopener">사이트 열기</a>`:''}</div><div class="r2"><div class="mm">${esc(i.memo||'')}</div><div class="pr">${esc(i.price||'')}</div></div><div class="ac"><button data-a="edit-item" data-id="${i.id}" style="color:inherit">수정</button>${isBuy(i.cat)?'':`<button class="buy" data-a="buy-item" data-id="${i.id}"><i class="ti ti-shopping-bag"></i>구매</button>`}<button class="del" data-a="del-item" data-id="${i.id}">삭제</button></div>${i.ts?`<div class="dt">${fmtDate(i.ts)}</div>`:''}</div></div>`}
+function itemHTML(i){return`<div class="it" data-id="${i.id}">${i.img?`<img class="im" src="${esc(i.img)}" referrerpolicy="no-referrer" alt="" onerror="this.outerHTML='<div class=\\'im\\'><i class=\\'ti ti-photo\\'></i></div>'">`:`<div class="im"><i class="ti ti-photo"></i></div>`}<div class="b${i.url?' hl':''}"><div class="r1"><div class="tt">${esc(i.title||i.url||'제목 없음')}</div>${i.url?`<a class="lk" href="${esc(i.url)}" target="_blank" rel="noopener">사이트 열기</a>`:''}</div><div class="r2"><div class="mm">${esc(i.memo||'')}</div><div class="pr">${esc(i.price||'')}</div></div><div class="ac"><button data-a="edit-item" data-id="${i.id}" style="color:inherit">수정</button>${isBuy(i.cat)?'':`<button data-a="buy-item" data-id="${i.id}" style="color:inherit">구매</button>`}<button class="del" data-a="del-item" data-id="${i.id}">삭제</button></div>${i.ts?`<div class="dt">${fmtDate(i.ts)}</div>`:''}</div></div>`}
 function render(){
  const a=$('#app');let h='';
  if(V.n==='home'){
